@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: black;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .main {
+            background-color: rgb(186, 186, 145);
+            width: 400px;
+            text-align: center;
+
+            margin-left: 550px;
+            padding-top: 30px;
+            margin-top: 200px;
+
+        }
+
+
+        #inputs {
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: white;
+            margin-bottom: 50px;
+            height: 30px;
+            width: 100px;
+
+        }
+
+        abbr{
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="main">
+        <h1>Age Calculator</h1>
+        <label id="lb">Select Your Birth Date</label><br>
+        <input type="date" id="inputs"><br><br>
+        <button onclick="Cal()"> <abbr title="Age calculator">Submit</abbr></button>
+
+        <p id="result"></p>
+
+    </div>
+    <script>
+        function Cal() {
+            let select = new Date(document.getElementById("inputs").value);
+        
+
+            let birthYear = new Date(select).getFullYear();
+            let currentYear = new Date().getFullYear();
+
+            let age = currentYear - birthYear;
+            //let month=new Date().getMonth()-select.getMonth();
+            let months = new Date().getMonth() - select.getMonth();
+            let days = new Date().getDay() - select.getDay();
+
+            document.getElementById("result").innerText = `Your age is ${age} years , ${months} months , ${days} days }`
+
+        }
+    </script>
+
+</body>
+
+</html>
